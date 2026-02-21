@@ -54,6 +54,9 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <!-- Removed webflux dependency as it conflicts with spring-boot-starter-web -->
+    <!-- Using spring-boot-starter-web for traditional blocking I/O instead -->
     <build>
         <plugins>
             <plugin>
