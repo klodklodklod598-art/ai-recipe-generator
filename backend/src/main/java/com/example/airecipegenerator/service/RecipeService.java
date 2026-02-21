@@ -18,10 +18,20 @@ public class RecipeService {
 
     private final RecipeRepository recipeRepository;
     private final FavoriteRecipeRepository favoriteRecipeRepository;
-    private final AIService aiService;
 
+    // TODO: Implement AI recipe generation when OpenAI API is configured
     public Recipe generateRecipe(GenerateRecipeRequest request) {
-        Recipe recipe = aiService.generateRecipe(request);
+        // Placeholder for AI generation
+        // In production, this would call an AI service to generate recipes
+        Recipe recipe = Recipe.builder()
+            .title("Generated Recipe: " + request.getIngredients())
+            .description("AI-generated recipe description")
+            .instructions("1. Mix ingredients\n2. Cook well\n3. Serve hot")
+            .ingredients(request.getIngredients())
+            .cookingTime(30)
+            .difficulty(Recipe.Difficulty.EASY)
+            .calories(500)
+            .build();
         return recipeRepository.save(recipe);
     }
 
