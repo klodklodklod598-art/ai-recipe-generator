@@ -1,0 +1,21 @@
+package com.example.airecipegenerator.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "ingredients")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Ingredient {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String name;
+
+    private String category;
+}
